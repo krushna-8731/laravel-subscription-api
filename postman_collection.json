@@ -1,0 +1,131 @@
+{
+  "info": {
+    "name": "Laravel API - Subscription Management",
+    "description": "Postman collection for the Laravel 11 Subscription & Payment Management API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000/api",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/users",
+            "description": "Returns paginated list of all users."
+          }
+        },
+        {
+          "name": "Get User Details",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/users/1",
+            "description": "Returns user details with latest subscription and payment."
+          }
+        },
+        {
+          "name": "Get User Not Found",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/users/999",
+            "description": "Returns 404 when user does not exist."
+          }
+        },
+        {
+          "name": "Get User Subscription History",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/users/1/subscriptions",
+            "description": "Returns all subscriptions purchased by a user."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Subscriptions",
+      "item": [
+        {
+          "name": "Get All Subscription Plans",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/subscriptions",
+            "description": "Returns all available subscription plans."
+          }
+        },
+        {
+          "name": "Purchase Subscription",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/subscriptions/purchase",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": 1,\n  \"subscription_id\": 2,\n  \"amount\": 499\n}"
+            },
+            "description": "Purchase a subscription plan for a user."
+          }
+        },
+        {
+          "name": "Purchase Subscription - Validation Error",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/subscriptions/purchase",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": 999,\n  \"subscription_id\": 999\n}"
+            },
+            "description": "Returns 422 with validation errors."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "User Dashboard",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/dashboard/1",
+            "description": "Returns summary dashboard for a user."
+          }
+        },
+        {
+          "name": "User Dashboard - Not Found",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/dashboard/999",
+            "description": "Returns 404 when user does not exist."
+          }
+        }
+      ]
+    }
+  ]
+}
